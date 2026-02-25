@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: energy-telegram-bot
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: YOUR_CHAT_ID
+        sync: false
